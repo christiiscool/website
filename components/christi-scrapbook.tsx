@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { ScrapbookPhotoGallery } from "@/components/scrapbook-photo-gallery";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -65,6 +66,7 @@ function BlueClover() {
 
 /** A real layer-based composition: no opaque image-map click targets or fake desktop UI. */
 export function ChristiScrapbook() {
+  const stageRef = useRef<HTMLDivElement>(null);
   const [frameIndex, setFrameIndex] = useState(0);
   const frame = cameraPhotos[frameIndex];
 
@@ -77,13 +79,10 @@ export function ChristiScrapbook() {
         </nav>
       </header>
 
-      <div className="chi-stage">
+      <div className="chi-stage" ref={stageRef}>
         <div className="chi-side-number" aria-hidden="true">CHRISTI'S CORNER / 2026</div>
 
-        <Link href="/about" className="chi-polaroid chi-hover-lift" aria-label="Meet Christi and see her photographs">
-          <div className="chi-polaroid-photo"><Image src="/art/photo-paris.webp" alt="Christi on a trip to Paris" fill sizes="(max-width: 800px) 145px, 180px" priority /></div>
-          <span>collecting little moments ♡</span>
-        </Link>
+        <ScrapbookPhotoGallery stageRef={stageRef} />
 
         <div className="chi-gold-star" aria-hidden="true"><GoldenStar /></div>
 
@@ -94,13 +93,7 @@ export function ChristiScrapbook() {
           <div className="chi-title-links"><Link href="/work">peek at my work <span aria-hidden="true">↗</span></Link><Link href="/about">get to know me <span aria-hidden="true">↗</span></Link></div>
         </div>
 
-        <Link href="/about" className="chi-filmstrip chi-hover-lift" aria-label="A film strip of photos of Christi; open About">
-          <span className="chi-filmstrip-mark">35 mm &nbsp; 〰 &nbsp; 2026</span>
-          <div className="chi-film-frame"><Image src="/art/photo-red.webp" alt="Christi outside a flower shop" fill sizes="(max-width: 800px) 120px, 160px" /></div>
-          <div className="chi-film-frame"><Image src="/art/photo-paris.webp" alt="Christi in Paris" fill sizes="(max-width: 800px) 120px, 160px" /></div>
-          <div className="chi-film-frame"><Image src="/art/photo-red.webp" alt="" fill sizes="(max-width: 800px) 120px, 160px" /></div>
-          <span className="chi-filmstrip-bottom">a few frames of my life ♡</span>
-        </Link>
+
 
         <div className="chi-camcorder">
           <div className="chi-camcorder-bar"><span className="chi-rec"><i /> REC</span><span>CHRISTI_CAM / 00:06</span><span>▰▰▱</span></div>
@@ -128,7 +121,6 @@ export function ChristiScrapbook() {
         <span className="chi-tiny-spark chi-spark-one" aria-hidden="true">✳</span>
         <span className="chi-tiny-spark chi-spark-two" aria-hidden="true">✧</span>
         <div className="chi-key-ring" aria-hidden="true"><span /></div>
-        <p className="chi-corner-caption">drag your curiosity here ↗</p>
       </div>
       <div className="chi-hero-bottom"><span>scroll to explore</span><span aria-hidden="true">↓</span><span>made of research, photos &amp; little obsessions</span></div>
     </section>

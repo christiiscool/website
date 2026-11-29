@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChristiScrapbook } from "@/components/christi-scrapbook";
 import "@/styles/christi-home.css";
+import "@/styles/christi-interactions.css";
 
 const projects = [
   {

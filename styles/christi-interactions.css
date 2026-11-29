@@ -1,0 +1,61 @@
+/* Interaction layer informed by open-source draggable photo galleries.
+   All design assets remain original or supplied by Christi. */
+.chi-stage .chi-polaroid, .chi-stage .chi-filmstrip { cursor: default; touch-action: auto; }
+.chi-stage .chi-polaroid.chi-can-drag, .chi-stage .chi-filmstrip.chi-can-drag {
+  cursor: grab; touch-action: none; user-select: none;
+}
+.chi-stage .chi-polaroid.chi-can-drag:active, .chi-stage .chi-filmstrip.chi-can-drag:active { cursor: grabbing; }
+.chi-polaroid-open { display: block; width: 100%; border: 0; background: none; color: inherit; padding: 0; font: inherit; cursor: zoom-in; text-align: inherit; }
+.chi-polaroid-open > span { display: block; margin-top: 15px; text-align: center; font: italic 12px var(--chi-serif); color: #3e5278; }
+.chi-filmstrip .chi-film-frame { display: block; flex: none; padding: 0; cursor: zoom-in; }
+.chi-filmstrip .chi-film-frame:hover img { transform: scale(1.08); }
+.chi-photo-controls {
+  position: absolute; z-index: 20; top: 75.5%; left: 39%; width: 17%;
+  display: flex; flex-direction: column; align-items: center; gap: 9px;
+}
+.chi-arrange-toggle {
+  color: #2846b9; background: rgba(255,254,251,.92); border: 1px solid #a5b9c9;
+  border-radius: 999px; padding: 11px 16px; font: 700 11px var(--chi-sans);
+  letter-spacing: .015em; white-space: nowrap; cursor: pointer;
+  box-shadow: 3px 5px 0 #cbdbe16b; transition: transform .2s, box-shadow .2s, background .2s;
+}
+.chi-arrange-toggle:hover { transform: translateY(-3px); box-shadow: 3px 8px 0 #cbdbe1af; }
+.chi-arrange-toggle[aria-pressed="true"] { color: #fff; background: #2846b9; border-color: #2846b9; }
+.chi-photo-controls p { width: 240px; max-width: 80vw; text-align: center; font: 11px/1.5 var(--chi-sans); color: #4a6274; background: #f7f9f7f2; padding: 8px; margin: 0; border-radius: 4px; }
+.chi-photo-overlay { position: fixed; inset: 0; z-index: 9999; background: rgba(20,32,52,.72); backdrop-filter: blur(9px); display: grid; place-items: center; padding: 26px; overflow-y: auto; }
+.chi-photo-dialog { position: relative; width: min(100%, 615px); max-height: min(92vh, 870px); overflow-y: auto; padding: 20px 20px 27px; background: #fffefa; box-shadow: 17px 18px 0 #9ab4c27a, 25px 28px 65px #090f2538; color: #263d53; border: 1px solid #d0d7d8; }
+.chi-photo-dialog-header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 0 0 14px; }
+.chi-photo-dialog-header > span { font: 700 10px var(--chi-sans,'DM Sans',Arial,sans-serif); color: #657b88; letter-spacing: .18em; }
+.chi-photo-close { width: 39px; height: 39px; display: grid; place-items: center; background: #ecf0f0; border: 1px solid #ccd9e0; border-radius: 50%; color: #183fc4; font: 26px/1 Arial,sans-serif; cursor: pointer; }
+.chi-photo-dialog-picture { position: relative; width: 100%; height: min(54vh, 505px); background: #dbe4e4; overflow: hidden; }
+.chi-photo-dialog-picture img { object-fit: contain; }
+.chi-photo-dialog-copy { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding: 24px 2px 4px; }
+.chi-photo-dialog-copy h2 { font: italic 400 clamp(27px,4.8vw,41px)/1.2 'Bodoni Moda',Georgia,serif; color: #2140cd; margin: 0 0 5px; letter-spacing: -.045em; }
+.chi-photo-dialog-copy p { margin: 0; font: 13px/1.5 'DM Sans',Arial,sans-serif; color: #657786; }
+.chi-photo-dialog-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+.chi-photo-dialog-actions button { width: 36px; height: 36px; cursor: pointer; border: 1px solid #a6b8d8; border-radius: 50%; color: #2140cd; background: #fff; font: 20px/1 Arial,sans-serif; }
+.chi-photo-dialog-actions button:hover, .chi-photo-close:hover { background: #e4eafa; }
+.chi-photo-dialog-actions span { font: 700 11px 'DM Sans',Arial,sans-serif; color: #536c7f; }
+.chi-photo-more { display: inline-block; padding: 9px 0; margin-top: 14px; color: #2140cd!important; border-bottom: 1px solid #7e98d4; font: 700 12px 'DM Sans',Arial,sans-serif; }
+.chi-photo-overlay button:focus-visible, .chi-photo-overlay a:focus-visible { outline: 3px solid #dc7d91; outline-offset: 3px; }
+/* Avoid layout shifts in animated project gallery. */
+.cp-project-grid > .cp-project-card { will-change: transform; }
+.cp-project-grid > .cp-project-card:focus-visible { outline: 3px solid #2140cd; outline-offset: 9px; }
+@media(max-width: 800px) {
+  .chi-photo-controls { top: 56%; left: 36%; width: 29%; }
+}
+@media(max-width: 490px) {
+  .chi-photo-controls { top: 55%; left: 34%; width: 32%; }
+  .chi-arrange-toggle { font-size: 9px; padding: 9px 10px; }
+  .chi-photo-overlay { padding: 14px; }
+  .chi-photo-dialog { padding: 13px 13px 21px; }
+  .chi-photo-dialog-picture { height: min(48vh, 420px); }
+  .chi-photo-dialog-copy { align-items: flex-start; gap: 20px; flex-direction: column; }
+  .chi-photo-dialog-actions { align-self: flex-end; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .chi-arrange-toggle, .chi-filmstrip .chi-film-frame img { transition: none!important; }
+}
+
+.cp-filter-count { margin: -39px 0 30px; font: italic 14px 'Bodoni Moda', Georgia,serif; color: #738894; }
+@media(max-width:640px){ .cp-filter-count{margin-top:-22px;} }
