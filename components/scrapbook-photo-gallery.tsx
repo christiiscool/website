@@ -54,6 +54,12 @@ export function ScrapbookPhotoGallery({ stageRef }: GalleryProps) {
         if (!controls.length) return;
         const first = controls[0];
         const last = controls[controls.length - 1];
+        // Keep focus in the modal even if a pointer moved it to the page behind.
+        if (!dialog.contains(document.activeElement)) {
+          event.preventDefault();
+          first.focus();
+          return;
+        }
         if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
         else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
       } else if (event.key === "ArrowRight") {
@@ -86,10 +92,12 @@ export function ScrapbookPhotoGallery({ stageRef }: GalleryProps) {
     polaroidY.set(0);
     stripX.set(0);
     stripY.set(0);
+    dragHappened.current = false;
   }
 
   function moveWithKeyboard(event: ReactKeyboardEvent<HTMLDivElement>, which: "polaroid" | "strip") {
-    if (!arrange) return;
+    // Only move the focused paper object, not its nested photo buttons.
+    if (!arrange || event.target !== event.currentTarget) return;
     const delta = event.shiftKey ? 24 : 10;
     const keys: Record<string, [number, number]> = {
       ArrowLeft: [-delta, 0],
@@ -102,8 +110,15 @@ export function ScrapbookPhotoGallery({ stageRef }: GalleryProps) {
     const [dx, dy] = keys[event.key];
     const x = which === "polaroid" ? polaroidX : stripX;
     const y = which === "polaroid" ? polaroidY : stripY;
-    x.set(Math.max(-260, Math.min(260, x.get() + dx)));
-    y.set(Math.max(-260, Math.min(260, y.get() + dy)));
+    const stage = stageRef.current?.getBoundingClientRect();
+    const object = event.currentTarget.getBoundingClientRect();
+    if (!stage) return;
+    // Keyboard movement obeys the same visual boundaries as pointer dragging,
+    // including the object's transformed/rotated bounding box.
+    const boundedDx = Math.max(stage.left - object.left, Math.min(stage.right - object.right, dx));
+    const boundedDy = Math.max(stage.top - object.top, Math.min(stage.bottom - object.bottom, dy));
+    x.set(x.get() + boundedDx);
+    y.set(y.get() + boundedDy);
   }
 
   return (
@@ -147,6 +162,7 @@ export function ScrapbookPhotoGallery({ stageRef }: GalleryProps) {
         whileHover={reduceMotion ? undefined : { rotate: 7, scale: 1.025 }}
         whileDrag={reduceMotion ? undefined : { scale: 1.045, zIndex: 35 }}
         onDragStart={() => { dragHappened.current = true; }}
+        onDragEnd={() => { window.setTimeout(() => { dragHappened.current = false; }, 180); }}
         onKeyDown={(event) => moveWithKeyboard(event, "strip")}
         tabIndex={arrange ? 0 : -1}
         role={arrange ? "group" : undefined}
