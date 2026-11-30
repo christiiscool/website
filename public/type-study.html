@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f7">
+  <title>Christi — Typography Direction Study</title>
+  <meta name="description" content="An interactive typography study for Christi. Compare editorial type pairings on the real personal-site content before redesigning the public website.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:wght@400;500;600;700&amp;family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&amp;family=Montserrat:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Manrope:wght@400;500;600" rel="stylesheet">
+  <style>
+    :root{color-scheme:light;--paper:#f6f8f7;--ink:#303b42;--blue:#2138ca;--soft:#6b7884;--rule:#cfdbdf;--tag:#a8b5bc;--display:"Instrument Serif",Georgia,serif;--body:"DM Sans",Arial,sans-serif;--hero-tracking:-.046em;--hero-size:1}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;transition:background .3s}
+    body[data-theme="bodoni"]{--display:"Bodoni Moda",Georgia,serif;--body:"Montserrat",Arial,sans-serif;--hero-tracking:-.036em}
+    body[data-theme="playfair"]{--display:"Playfair Display",Georgia,serif;--body:"Raleway",Arial,sans-serif;--hero-tracking:-.052em}
+    body[data-theme="cormorant"]{--display:"Cormorant Garamond",Georgia,serif;--body:"Manrope",Arial,sans-serif;--hero-tracking:-.04em}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d07893;outline-offset:5px}
+    .shell{max-width:1490px;margin:0 auto}
+    .utility{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px clamp(18px,5vw,68px);border-bottom:1px solid var(--rule)}
+    .utility-mark{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    .utility-meta{font-size:11px;color:#6a7d8a;text-transform:uppercase;letter-spacing:.09em}
+    .utility-meta a{text-underline-offset:4px;text-decoration-color:#9db1c1}
+    .context{padding:56px clamp(18px,5vw,68px) 25px;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,420px);gap:28px}
+    .context .eyebrow{font-size:11px;letter-spacing:.15em;color:#637e8c;text-transform:uppercase;font-weight:700;margin:0 0 13px}
+    .context h2{font:400 clamp(39px,5vw,77px)/1.03 var(--display);letter-spacing:-.035em;color:#273db6;margin:0;max-width:780px}
+    .context p{font-size:13px;line-height:1.75;color:#52636d;max-width:370px;margin:2px 0 0 auto}
+    .switcher{position:relative;padding:20px clamp(18px,5vw,68px) 26px}
+    .switcher h3{margin:0 0 12px;font-size:10px;letter-spacing:.16em;color:#657888;text-transform:uppercase}
+    .options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+    .option{min-height:138px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;justify-content:center;text-align:left;background:none;border:0;border-right:1px solid var(--rule);padding:18px 18px 20px;transition:background .2s;position:relative}
+    .option:last-child{border-right:0}
+    .option:hover,.option[aria-pressed="true"]{background:#ebf0f0}
+    .option[aria-pressed="true"]::before{content:"";position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--blue)}
+    .option small{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#758491}
+    .option strong{font-size:15px;color:#273a86;line-height:1.2;font-weight:600}
+    .option span{font-size:11px;line-height:1.5;color:#6b7885}
+    .option .recommend{display:inline-flex;color:#aa4567;border:1px solid #dba8b9;border-radius:50px;padding:2px 8px;font-size:9px}
+    .comparison-head{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:17px clamp(18px,5vw,68px);font:600 10px var(--body);text-transform:uppercase;letter-spacing:.14em;color:#657a85}
+    .comparison-head span:last-child{text-transform:none;letter-spacing:0;font-weight:400}
+    .hero{min-height:675px;background:
+      linear-gradient(90deg,rgba(164,191,202,.075) 0 47%,rgba(255,255,255,.4) 48%,transparent 49%) 0 0/30% 100%,
+      linear-gradient(110deg,#f3f9f9,#eef4f6 54%,#fafcfc);position:relative;isolation:isolate;overflow:hidden;border-block:1px solid #dde7e9}
+    .hero::before{content:"";position:absolute;left:9%;top:0;bottom:0;width:1px;background:#ccd8dc60;box-shadow:45vw 0 #ccd8dc60,72vw 0 #ccd8dc60;z-index:-1}
+    .hero-nav{position:relative;display:flex;justify-content:space-between;align-items:center;padding:26px clamp(25px,7vw,88px);z-index:8}
+    .hero-nav strong{font:400 32px/1 var(--display);color:var(--blue)}
+    .hero-nav span{font-size:11px;word-spacing:20px;font-weight:600;color:#3852a9}
+    .hero-centre{position:relative;z-index:4;display:flex;align-items:center;flex-direction:column;justify-content:center;padding:0 20px;text-align:center;min-height:470px}
+    .hero-kicker{margin:0 0 12px;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#577380;font-weight:600}
+    .wordmark{font:400 clamp(90px,15vw,220px)/.94 var(--display);letter-spacing:var(--hero-tracking);color:var(--blue);margin:0 0 20px;white-space:nowrap}
+    .tagline{margin:0;font:400 15px/1.65 var(--body);color:#43515d;max-width:440px}
+    .hero-links{display:flex;gap:24px;justify-content:center;margin-top:24px}
+    .hero-links a{font:600 12px var(--body);text-decoration:none;border-bottom:1px solid #8ba1d8;padding:6px 0;color:#2443bb}
+    .portrait{position:absolute;top:100px;right:clamp(18px,4vw,80px);width:clamp(118px,15vw,213px);padding:10px 10px 20px;background:#fffdfa;transform:rotate(9deg);box-shadow:7px 11px 20px #3a53684d;z-index:5}
+    .portrait img{display:block;width:100%;height:auto;aspect-ratio:.84;object-fit:cover}
+    .portrait figcaption{font:italic 14px/1.2 var(--display);color:#596b87;text-align:center;margin-top:13px}
+    .side-photo{position:absolute;left:4%;bottom:10%;width:clamp(110px,16vw,205px);padding:11px;background:#fffdf8;box-shadow:5px 11px 21px #48647729;transform:rotate(-11deg);z-index:3}
+    .side-photo img{display:block;width:100%;aspect-ratio:1.15;object-fit:cover}
+    .side-photo span{display:block;font:10px var(--body);color:#50616c;padding:11px 5px 3px;text-transform:uppercase;letter-spacing:.11em}
+    .archive-note{position:absolute;right:8%;bottom:8%;background:#fffefa;border:1px solid #d7e1e0;padding:24px 29px;transform:rotate(-4deg);box-shadow:5px 8px 0 #d0dde47d;z-index:3;max-width:265px}
+    .archive-note small{display:block;font:600 10px var(--body);letter-spacing:.14em;color:#7e8c95}
+    .archive-note strong{font:400 35px/1 var(--display);letter-spacing:-.035em;color:#2140c5;display:block;margin:10px 0}
+    .archive-note em{font:400 12px var(--body);color:#607284;font-style:normal}
+    .hero-credit{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#7b929c}
+    .type-parts{padding:80px clamp(18px,5vw,68px) 55px}
+    .type-parts-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-bottom:1px solid var(--rule);padding-bottom:28px}
+    .type-parts-head h2{font:400 clamp(52px,6vw,90px)/1.06 var(--display);letter-spacing:-.03em;color:var(--blue);margin:0}
+    .type-parts-head p{font-size:15px;line-height:1.7;max-width:460px;color:#56656f;margin:5px 0 0}
+    .specimens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;padding-top:45px}
+    .specimen small{font-size:10px;letter-spacing:.16em;font-weight:600;color:#687d8b}
+    .specimen .sample{margin:14px 0 10px;color:#273eb8;font:400 48px/1.1 var(--display);letter-spacing:-.034em}
+    .specimen .sample--body{font:400 16px/1.6 var(--body);color:#455560;letter-spacing:0}
+    .specimen .sample--label{font:600 11px/1.5 var(--body);color:#51647a;letter-spacing:.15em;text-transform:uppercase}
+    .specimen p{font-size:11px;color:#72808a}
+    .notes{margin:40px 0 0;padding:30px 0 0;border-top:1px solid var(--rule);display:flex;gap:30px;justify-content:space-between;flex-wrap:wrap}
+    .notes p{font-size:12px;line-height:1.7;color:#63727d;max-width:540px;margin:0}
+    .notes strong{color:#2e45bc}
+    .notes a{color:#3552aa;text-underline-offset:4px}
+    .small-footer{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding:25px clamp(18px,5vw,68px) 45px;color:#70828b;font-size:11px}
+    @media(max-width:950px){.context{grid-template-columns:1fr}.context p{margin:0}.portrait{top:190px;width:142px;right:4%}.side-photo{left:4%;bottom:8%;width:130px}.archive-note{right:5%;bottom:8%;padding:18px;max-width:210px}.archive-note strong{font-size:29px}.hero-centre{min-height:500px}.wordmark{font-size:clamp(94px,16vw,165px)}}
+    @media(max-width:670px){.utility{align-items:flex-start;flex-direction:column;gap:8px}.context{padding-top:37px}.context h2{font-size:50px}.switcher{padding-top:9px}.options{grid-template-columns:1fr 1fr}.option{min-height:123px;border-bottom:1px solid var(--rule)}.option:nth-child(2){border-right:0}.option:nth-child(3),.option:nth-child(4){border-bottom:0}.hero{min-height:800px}.hero-nav{padding:24px 23px}.hero-nav span{font-size:10px;word-spacing:7px}.hero-centre{min-height:315px;justify-content:flex-start;padding-top:60px}.wordmark{font-size:clamp(88px,22vw,150px);margin-bottom:13px}.tagline{font-size:13px;max-width:315px}.hero-kicker{font-size:9px}.hero-links{margin-top:17px}.portrait{top:420px;right:8%;width:142px}.side-photo{top:420px;bottom:auto;left:9%;width:128px}.archive-note{right:11%;top:655px;bottom:auto;width:165px;padding:15px}.archive-note strong{font-size:24px}.archive-note small{font-size:8px}.hero-credit{bottom:10px;white-space:nowrap;font-size:8px}.type-parts{padding-top:55px}.type-parts-head{display:block}.type-parts-head h2{font-size:62px}.type-parts-head p{margin-top:18px}.specimens{grid-template-columns:1fr;gap:25px}.specimen .sample{font-size:43px}.small-footer{flex-wrap:wrap;gap:8px}}
+    @media(max-width:380px){.wordmark{font-size:23vw}.hero-nav span{font-size:9px}.portrait{right:5%}.side-photo{left:5%}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body data-theme="instrument">
+  <main class="shell">
+    <header class="utility">
+      <span class="utility-mark">Christi / Typography Study</span>
+      <div class="utility-meta">NOT LIVE · VISUAL EXPLORATION &nbsp;&nbsp;&nbsp; <a href="/">RETURN TO CURRENT WEBSITE ↗</a></div>
+    </header>
+    <section class="context" aria-label="Typography rationale">
+      <div>
+        <p class="eyebrow">An art-direction exercise / 29 November 2026</p>
+        <h2>A better typeface is only half the answer.</h2>
+      </div>
+      <p>Four editorial type treatments, one real website. Compare the name, navigation, writing and research titles together. The design isn't about using more fonts; it's about making fewer decisions more deliberately.</p>
+    </section>
+    <section class="switcher" aria-labelledby="choose-title">
+      <h3 id="choose-title">Choose a typography direction · previews update instantly</h3>
+      <div class="options" role="group" aria-label="Font combinations">
+        <button class="option" type="button" data-pair="instrument" aria-pressed="true"><small>01 / contemporary editorial <span class="recommend">recommended</span></small><strong>Instrument Serif + DM Sans</strong><span>Expressive, fresh and a little playful</span></button>
+        <button class="option" type="button" data-pair="bodoni" aria-pressed="false"><small>02 / Canva magazine</small><strong>Bodoni Moda + Montserrat</strong><span>More formal fashion-magazine structure</span></button>
+        <button class="option" type="button" data-pair="playfair" aria-pressed="false"><small>03 / classic graphic</small><strong>Playfair Display + Raleway</strong><span>Confident, recognisable editorial look</span></button>
+        <button class="option" type="button" data-pair="cormorant" aria-pressed="false"><small>04 / literary collection</small><strong>Cormorant Garamond + Manrope</strong><span>Soft, light, expressive letterforms</span></button>
+      </div>
+    </section>
+    <div class="comparison-head"><span id="choice-label">01 / INSTRUMENT SERIF + DM SANS</span><span>All words, sizes, photographs and compositions stay the same as fonts change.</span></div>
+    <section class="hero" aria-labelledby="hero-title">
+      <nav class="hero-nav" aria-label="Visual preview navigation"><strong>c.</strong><span>about &nbsp; work &nbsp; notes &nbsp; contact</span></nav>
+      <div class="hero-centre">
+        <p class="hero-kicker">markets / making / everywhere else</p>
+        <h1 class="wordmark" id="hero-title">Christi.</h1>
+        <p class="tagline">I spend a lot of time thinking about markets. The rest goes to climbing walls, plane tickets and ideas I want to build.</p>
+        <div class="hero-links"><a href="/work">view my work ↗</a><a href="/about">about me ↗</a></div>
+      </div>
+      <figure class="portrait"><img src="/art/photo-red.webp" width="250" height="305" alt="Christi outside a flower shop"><figcaption>caught in the wild</figcaption></figure>
+      <div class="side-photo"><img src="/art/photo-paris.webp" width="250" height="190" alt="Christi in Paris"><span>postcard 01 / Paris</span></div>
+      <div class="archive-note"><small>RESEARCH FILE / 2025</small><strong>The Real Dell</strong><em>Three theses, one valuation ↗</em></div>
+      <span class="hero-credit">A typographic composition · not the final homepage design</span>
+    </section>
+    <section class="type-parts" aria-labelledby="hierarchy-title">
+      <div class="type-parts-head">
+        <h2 id="hierarchy-title">Research, but make it readable.</h2>
+        <p>Typography has to work beyond the first screen. Project headings need their own rhythm; long investment reports need readable body text, charts and labels.</p>
+      </div>
+      <div class="specimens">
+        <article class="specimen"><small>01 / EDITORIAL HEADING</small><p class="sample">Dynamic Factor Timing</p><p>Large type should be expressive without being over-italicised or crushed.</p></article>
+        <article class="specimen"><small>02 / RESEARCH BODY</small><p class="sample sample--body">Does the market behave differently when uncertainty rises? This study tests a walk-forward factor allocation process and an options-based downside overlay.</p><p>Clear paragraph spacing and a comfortable reading measure matter more than decoration.</p></article>
+        <article class="specimen"><small>03 / META LABEL</small><p class="sample sample--label">EXHIBIT 04 / PERFORMANCE &amp; RISK</p><p>Research labels should be readable at real screen sizes—not micro-text.</p></article>
+      </div>
+      <div class="notes">
+        <p><strong>The key design correction:</strong> the current website repeats enormous Bodoni headings, extremely tight tracking, italics and tiny labels. This specimen tests a more consistent hierarchy, not just a different font.</p>
+        <p><strong>Reference:</strong> <a href="https://www.canva.com/learn/the-ultimate-guide-to-font-pairing/" target="_blank" rel="noreferrer">Canva’s editorial pairings</a> · <a href="https://www.canva.com/learn/typography-guide/" target="_blank" rel="noreferrer">Canva typography fundamentals</a> · <a href="https://aarchiwen.com/" target="_blank" rel="noreferrer">Aarchiwen</a></p>
+      </div>
+    </section>
+    <footer class="small-footer"><span>Christi — type study, not a deployment</span><span>Real photos from Christi’s existing website · No research content altered</span></footer>
+  </main>
+  <script>
+    (function(){
+      var buttons = Array.from(document.querySelectorAll("[data-pair]"));
+      var label = document.getElementById("choice-label");
+      var titles = {
+        instrument:"01 / INSTRUMENT SERIF + DM SANS",
+        bodoni:"02 / BODONI MODA + MONTSERRAT",
+        playfair:"03 / PLAYFAIR DISPLAY + RALEWAY",
+        cormorant:"04 / CORMORANT GARAMOND + MANROPE"
+      };
+      buttons.forEach(function(button){
+        button.addEventListener("click", function(){
+          var key = button.getAttribute("data-pair");
+          document.body.setAttribute("data-theme",key);
+          buttons.forEach(function(other){other.setAttribute("aria-pressed",String(other===button));});
+          label.textContent = titles[key];
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
