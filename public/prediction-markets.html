@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction Markets | Christi Chia</title><meta name="description" content="Christi Chia: behavioural finance, systematic investing and research."><link rel="stylesheet" href="styles.css"><style>.q-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--olive)}
+.q{padding:26px 24px 10px 0;border-right:1px solid var(--line);margin-right:24px}.q:last-child{border-right:0;margin-right:0}
+.q h4{font:400 30px/1.05 'Instrument Serif',serif;margin:16px 0 12px;color:var(--olive)}.q p{font-size:13.5px;line-height:1.7;margin:0}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:stretch}
+.sig{background:var(--paper);padding:30px;border-top:3px solid var(--olive)}.sig .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.sig h4{font:400 34px/1.05 'Instrument Serif',serif;margin:12px 0;color:var(--olive)}.sig p{font-size:13.5px;line-height:1.7;margin:0}
+.plus{display:flex;align-items:center;justify-content:center;font:400 54px 'Instrument Serif',serif;color:var(--olive)}
+.target{margin-top:28px;border:1.5px solid var(--olive);padding:24px 28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.target b{font:400 30px/1.1 'Instrument Serif',serif;color:var(--olive);font-weight:400}.target span{font-size:13px;line-height:1.6;flex:1 1 280px}
+.readout{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--olive);margin-top:8px}
+.readout div{padding:20px 18px 6px 0}.readout b{display:block;font:400 clamp(40px,4.6vw,64px)/1 'Instrument Serif',serif;color:var(--olive);margin:10px 0 6px;font-weight:400}.readout small{font-size:12px;opacity:.8}
+.meter{height:26px;background:#e6e4d8;display:flex;margin:26px 0 8px}.meter i{display:block;height:100%}.meter .y{background:var(--olive)}.meter .n2{background:var(--sand)}
+.mlab{display:flex;justify-content:space-between;font-size:12px}
+.calc{row-gap:32px}.chart-card .calc+.note{margin-top:30px}
+@media(max-width:900px){.q-grid{grid-template-columns:1fr 1fr}.q{margin-right:0;padding-right:16px}.q:nth-child(2n){border-right:0;padding-left:16px}.pair{grid-template-columns:1fr}.plus{font-size:40px}.readout{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:520px){.q-grid,.readout{grid-template-columns:1fr}.q,.q:nth-child(2n){border-right:0;padding-left:0;border-bottom:1px solid var(--line)}}</style></head><body>
+<header><a class="brand" href="index.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Christi Chia</a><nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="major.html">Major</a><a href="research.html" class=active>Research</a><a href="index.html#projects">Works</a><a href="resume.html">Resume</a><a href="index.html#contact">Contact</a></nav></header>
+<main><div class="crumbs"><a href="index.html">Home</a> <span>/</span> <a href="research.html">Research</a> <span>/</span> Prediction Markets</div>
+<section class="page-head"><div><span class="eyebrow"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg>Research &amp; engineering &middot; 03</span><h1 class="page-title">Prediction<br>Markets</h1></div>
+<dl class="facts"><div><dt>Project</dt><dd>Research workflow &amp; whale-order bot</dd></div><div><dt>Period</dt><dd>2026 &ndash; present</dd></div><div><dt>Market</dt><dd>Polymarket</dd></div><div><dt>Signals</dt><dd>Large-order flow + sentiment</dd></div></dl></section>
+
+<section class="section reveal" id="overview"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Project overview</div>
+ <p class="lede">When a big trader moves on a prediction market, do they know something the crowd doesn't yet?</p>
+ <div class="q-grid">
+  <div class="q"><span class="eyebrow">01 / Topic</span><h4>Prediction markets</h4><p>On Polymarket, people trade contracts on real-world events. The price of a contract can be read as the crowd's probability that the event happens.</p></div>
+  <div class="q"><span class="eyebrow">02 / Problem</span><h4>Signal or noise?</h4><p>Prices move constantly. Large, possibly informed trades get lost in the feed, and it's hard to tell a meaningful move from random churn.</p></div>
+  <div class="q"><span class="eyebrow">03 / What I built</span><h4>A whale detector</h4><p>A bot that flags unusually large &ldquo;whale&rdquo; orders and surfaces concentrated order-flow activity, paired with sentiment analysis of the narrative around each event.</p></div>
+  <div class="q"><span class="eyebrow">04 / The test</span><h4>Who moves first?</h4><p>Do large trades and shifts in narrative contain predictive information about where an event's probability goes next?</p></div>
+ </div></section>
+
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>How to read a prediction-market price</div><div class="chart-card">
+ <div class="calc">
+  <div><div class="field"><label for="px"><span>&ldquo;Yes&rdquo; price</span><span id="pxv">65&cent;</span></label><input type="range" id="px" min="1" max="99" value="65"></div>
+  <div class="field"><label for="stk"><span>Amount staked</span><span id="stkv">$100</span></label><input type="range" id="stk" min="10" max="1000" step="10" value="100"></div>
+  <p class="note" style="margin-top:6px">Each &ldquo;Yes&rdquo; share pays $1 if the event happens and $0 if it doesn't.</p></div>
+  <div><div class="readout" aria-live="polite"><div><span class="eyebrow">Implied odds</span><b id="pr">65%</b><small>Market's probability</small></div><div><span class="eyebrow">Shares</span><b id="sh">153</b><small>Bought at this price</small></div><div><span class="eyebrow">If right</span><b id="pf">+$54</b><small>Profit at resolution</small></div></div>
+  <div class="meter" aria-hidden="true"><i class="y" id="my" style="width:65%"></i><i class="n2" id="mn" style="width:35%"></i></div><div class="mlab"><span>Yes</span><span>No</span></div></div>
+ </div>
+ <p class="note">Illustrative only. Ignores fees and the bid-ask spread. A price reflects traders' beliefs, money and risk appetite, so it is an estimate of probability, not the true probability.</p></div></section>
+
+<section class="section split reveal"><h3>Why it matters</h3><div class="prose">
+ <p>Prediction markets put a live number on what the crowd expects about elections, policy decisions and economic events. If some participants trade on better information, their orders could show up before the price fully adjusts.</p>
+ <p class="callout">Collecting the data isn't an edge on its own. The edge, if there is one, comes from how large trades and narrative shifts are interpreted together.</p></div></section>
+
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>How it works</div><div class="steps">
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h4>Monitor</h4><p>The bot watches order activity on Polymarket markets.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><h4>Flag</h4><p>It flags unusually large &ldquo;whale&rdquo; orders and surfaces where order flow is concentrated.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><h4>Read the narrative</h4><p>Sentiment analysis tracks how the story around each event is shifting.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg><h4>Test</h4><p>Check whether whale flow and narrative shifts come before changes in the event's probability.</p></div>
+</div></section>
+
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>Two signals, one question</div>
+ <div class="pair">
+  <div class="sig"><span class="tag">What traders do</span><h4>Order flow</h4><p>Unusually large orders and concentrated activity. Money at risk can reveal conviction, and possibly information, before it shows up in the price.</p></div>
+  <div class="plus" aria-hidden="true">+</div>
+  <div class="sig"><span class="tag">What people say</span><h4>Sentiment</h4><p>How the narrative around an event is shifting. A change in the story can move expectations even before money follows.</p></div>
+ </div>
+ <div class="target"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg><b>Change in event probability</b><span>Does either signal, or both together, help predict where the price goes next?</span></div></section>
+
+<section class="section dark reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Honest challenges</div><div class="cards">
+ <div class="card"><h4>Big isn't always informed</h4><p>A large order might be a hedge, a market maker rebalancing or simply a confident guess. Size alone doesn't prove someone knows more.</p></div>
+ <div class="card"><h4>Thin markets</h4><p>In a market with little liquidity, a large order can move the price mechanically. That looks like prediction but is really just price impact.</p></div>
+ <div class="card"><h4>Timing is everything</h4><p>To show a signal predicts anything, it must come before the price move, with careful timestamps and testing on data the model hasn't seen.</p></div></div></section>
+<div class="next"><a href="behavioural-alpha.html"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>Previous</a><a href="research.html">All research <svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a></div></main>
+<footer><span>&copy; 2026 Christi Chia</span><span>Cream / Olive Edition</span><a href="#">Back to top <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4"/><path d="m6 10 6-6 6 6"/></svg></a></footer>
+<script>const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));
+const px=document.getElementById('px'),stk=document.getElementById('stk'),$=id=>document.getElementById(id);
+function upd(){const p=Math.min(99,Math.max(1,parseInt(px.value,10)||50)),s=Math.min(1000,Math.max(10,parseInt(stk.value,10)||100));const sh=s/(p/100),pf=sh-s;
+$('pxv').textContent=p+'\u00a2';$('stkv').textContent='$'+s.toLocaleString();$('pr').textContent=p+'%';$('sh').textContent=Math.floor(sh).toLocaleString();$('pf').textContent='+$'+Math.round(pf).toLocaleString();$('my').style.width=p+'%';$('mn').style.width=(100-p)+'%'}
+px.addEventListener('input',upd);stk.addEventListener('input',upd);upd();</script>
+</body></html>

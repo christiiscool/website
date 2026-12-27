@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wealth Growth Explorer | Christi Chia</title><meta name="description" content="Christi Chia: behavioural finance, systematic investing and research."><link rel="stylesheet" href="styles.css"></head><body>
+<header><a class="brand" href="index.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Christi Chia</a><nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="major.html">Major</a><a href="research.html">Research</a><a href="index.html#projects">Works</a><a href="resume.html">Resume</a><a href="index.html#contact">Contact</a></nav></header>
+<main><div class="crumbs"><a href="index.html">Home</a> <span>/</span> <a href="index.html#projects">Works</a> <span>/</span> Wealth Growth</div>
+<section class="page-head"><div><span class="eyebrow"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>Data visualisation</span><h1 class="page-title">Wealth<br>Growth Explorer</h1></div>
+<p class="lede" style="font-size:22px;margin:0">Move the sliders to see how time and consistency do most of the work.</p></section>
+<section class="section reveal"><div class="calc">
+ <form id="calc" onsubmit="return false">
+  <div class="field"><label for="p">Starting amount <span id="pv"></span></label><input type="range" id="p" min="0" max="100000" step="1000" value="10000"></div>
+  <div class="field"><label for="c">Monthly contribution <span id="cv"></span></label><input type="range" id="c" min="0" max="3000" step="50" value="500"></div>
+  <div class="field"><label for="r">Annual return <span id="rv"></span></label><input type="range" id="r" min="0" max="12" step="0.5" value="6"></div>
+  <div class="field"><label for="y">Years <span id="yv"></span></label><input type="range" id="y" min="1" max="40" step="1" value="25"></div>
+  <div class="result" aria-live="polite"><span class="eyebrow">Ending value</span><b id="out"></b><span id="split" class="note"></span></div>
+ </form>
+ <div class="chart-card"><svg class="growth" id="g" viewBox="0 0 600 360" role="img" aria-label="Growth chart"></svg>
+ <p class="note"><span style="color:#c9c9b4">&#9632;</span> Contributions &nbsp; <span style="color:#485238">&#9632;</span> Growth. Illustrative only: monthly compounding, no fees or taxes.</p></div>
+</div></section>
+<div class="next"><a href="research.html"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>Research</a><a href="index.html#projects">All works <svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a></div></main>
+<footer><span>&copy; 2026 Christi Chia</span><span>Cream / Olive Edition</span><a href="#">Back to top <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4"/><path d="m6 10 6-6 6 6"/></svg></a></footer>
+<script>const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));const $=id=>document.getElementById(id),f=n=>'$'+Math.round(n).toLocaleString('en-SG');
+function run(){const P=+$('p').value,C=+$('c').value,R=+$('r').value/100/12,Y=+$('y').value;$('pv').textContent=f(P);$('cv').textContent=f(C);$('rv').textContent=(+$('r').value).toFixed(1)+'%';$('yv').textContent=Y;
+let v=P,pts=[[0,P,P]];for(let m=1;m<=Y*12;m++){v=v*(1+R)+C;if(m%12===0)pts.push([m/12,v,P+C*m])}
+$('out').textContent=f(v);const paid=P+C*Y*12;$('split').textContent=`${f(paid)} contributed, ${f(v-paid)} from growth`;
+const W=600,H=360,pad=30,mx=Math.max(v,1),x=t=>pad+(W-2*pad)*t/Y,y=n=>H-pad-(H-2*pad)*n/mx;
+const area=k=>`M${x(0)},${H-pad} `+pts.map(p=>`L${x(p[0])},${y(p[k])}`).join(' ')+` L${x(Y)},${H-pad}Z`;
+$('g').innerHTML=`<line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="#b7bba9"/><path d="${area(1)}" fill="#485238"/><path d="${area(2)}" fill="#c9c9b4"/><text x="${pad}" y="${H-8}" font-size="11" fill="#283322">Year 0</text><text x="${W-pad}" y="${H-8}" font-size="11" text-anchor="end" fill="#283322">Year ${Y}</text>`}
+['p','c','r','y'].forEach(i=>$(i).addEventListener('input',run));run();</script>
+</body></html>

@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Factor Timing | Christi Chia</title><meta name="description" content="Christi Chia: behavioural finance, systematic investing and research."><link rel="stylesheet" href="styles.css"><style>.q-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--olive)}
+.q{padding:26px 24px 10px 0;border-right:1px solid var(--line);margin-right:24px}.q:last-child{border-right:0;margin-right:0}
+.q h4{font:400 30px/1.05 'Instrument Serif',serif;margin:16px 0 12px;color:var(--olive)}.q p{font-size:13.5px;line-height:1.7;margin:0}
+.factor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.factor{background:var(--paper);padding:26px;border-top:3px solid var(--olive)}.factor .tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.factor h4{font:400 30px 'Instrument Serif',serif;margin:10px 0;color:var(--olive)}.factor p{font-size:13px;line-height:1.65;margin:0}
+@media(max-width:900px){.q-grid,.factor-grid{grid-template-columns:1fr 1fr}.q{margin-right:0;padding-right:16px}.q:nth-child(2n){border-right:0;padding-left:16px}}
+@media(max-width:520px){.q-grid,.factor-grid{grid-template-columns:1fr}.q,.q:nth-child(2n){border-right:0;padding-left:0;border-bottom:1px solid var(--line)}}</style></head><body>
+<header><a class="brand" href="index.html"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg>Christi Chia</a><nav aria-label="Main navigation"><a href="index.html#about">About</a><a href="major.html">Major</a><a href="research.html" class=active>Research</a><a href="index.html#projects">Works</a><a href="resume.html">Resume</a><a href="index.html#contact">Contact</a></nav></header>
+<main><div class="crumbs"><a href="index.html">Home</a> <span>/</span> <a href="research.html">Research</a> <span>/</span> Dynamic Factor Timing</div>
+<section class="page-head"><div><span class="eyebrow"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6l6 8-6 8h12"/></svg>Quantitative research &middot; 01</span><h1 class="page-title">Dynamic<br>Factor Timing</h1></div>
+<dl class="facts"><div><dt>Type</dt><dd>Team research project, SMU</dd></div><div><dt>Collaborators</dt><dd>Joshua Ho, Sean Huynh, Ishaan Saini</dd></div><div><dt>Test period</dt><dd>77 months out-of-sample, from Jan 2018</dd></div><div><dt>Universe</dt><dd>AAPL, MSFT, NVDA, JPM, XOM, UNH</dd></div></dl></section>
+<section class="section reveal" id="overview"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Project overview</div>
+ <p class="lede">Can we predict which investing style will work best next month, and protect the portfolio when markets turn stressful?</p>
+ <div class="q-grid">
+  <div class="q"><span class="eyebrow">01 / Topic</span><h4>Factor investing</h4><p>Factor investing targets well-known sources of return, such as momentum or low volatility, instead of picking stocks one by one.</p></div>
+  <div class="q"><span class="eyebrow">02 / Problem</span><h4>Static styles stall</h4><p>Each factor's performance depends on the market regime. When conditions turn against it, a fixed strategy can lag for months, and forecasting individual stocks is too noisy to fix this.</p></div>
+  <div class="q"><span class="eyebrow">03 / Our idea</span><h4>Time the factors</h4><p>Forecast factor returns instead of stock returns, rotate between factors as conditions change, and add a put-option hedge for downside protection.</p></div>
+  <div class="q"><span class="eyebrow">04 / Finding</span><h4>Regimes matter</h4><p>Factor premia were regime-dependent, market stress signals helped guide rotation, and a conservative hedge improved risk-adjusted returns.</p></div>
+ </div></section>
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>The four factors we rotate between</div>
+ <div class="factor-grid">
+  <div class="factor"><span class="tag">Continuation</span><h4>Momentum</h4><p>Stocks with strong returns over the past year (skipping the latest month) tend to keep outperforming.</p></div>
+  <div class="factor"><span class="tag">Short-term</span><h4>Reversal</h4><p>Very recent price moves often overshoot and partly reverse as temporary pressure fades.</p></div>
+  <div class="factor"><span class="tag">Defensive</span><h4>Low volatility</h4><p>Steadier stocks have historically delivered strong risk-adjusted returns, especially in stressed markets.</p></div>
+  <div class="factor"><span class="tag">Behavioural</span><h4>Overreaction</h4><p>Captures investors pushing prices too far, so excessive moves later correct.</p></div>
+ </div>
+ <p class="note" style="font-size:13px;margin-top:30px">The model uses three market signals, all built from the S&amp;P 500 ETF (SPY), to judge which factor should lead:</p>
+ <div class="chips"><span class="chip">Realised volatility</span><span class="chip">Six-month momentum</span><span class="chip">Cumulative drawdown</span></div></section>
+<section class="section dark reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>Headline results</div><div class="stats">
+ <div class="stat"><span class="eyebrow">Net return</span><b>8.55%</b><span>Annualised, unhedged base</span></div>
+ <div class="stat"><span class="eyebrow">Sharpe</span><b>0.488</b><span>Rising to 0.520 with fixed overlay</span></div>
+ <div class="stat"><span class="eyebrow">Max drawdown</span><b>-17.9%</b><span>From -20.1% with the overlay</span></div>
+ <div class="stat"><span class="eyebrow">Average IC</span><b>0.091</b><span>ElasticNet, best of three models</span></div></div></section>
+<section class="section split reveal"><h3>Why it matters</h3><div class="prose">
+ <p>Many investors use factor strategies, but there is still little practical work on how to rotate between factors systematically. We built and tested a two-layer framework for doing that.</p>
+ <p class="callout">Two layers: a machine-learning model that rotates between factors, and an options-market early-warning system that buys protection only when stress is confirmed.</p></div></section>
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg>How it works</div><div class="steps">
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h4>Build factors</h4><p>Compute the four factor scores for every stock each month and standardise them.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h4>Predict</h4><p>ElasticNet forecasts next month's factor returns. It is retrained each month on past data only, after a minimum 24-month training window.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 21h14M4 7h16"/><path d="m4 7-3 7h6zM20 7l-3 7h6z"/></svg><h4>Allocate</h4><p>Predictions become capped factor weights (&plusmn;0.6), blended into stock weights, then smoothed 70/30 to limit turnover.</p></div>
+ <div class="step"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h4>Hedge</h4><p>When options-market warning signs and equity-market stress both confirm, the portfolio buys a roughly 25-delta SPY put.</p></div>
+</div></section>
+<section class="section reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>Hedge budget scenarios</div><div class="chart-card">
+ <div class="toggle" role="group" aria-label="Metric"><button type="button" class="on" data-m="sharpe">Sharpe ratio</button><button type="button" data-m="ret">Annual return</button><button type="button" data-m="dd">Max drawdown</button></div>
+ <div class="bars" id="bars" aria-live="polite"></div>
+ <p class="note">Source: project written report. Net of 10bp transaction costs and 2bp regime-switch costs.</p></div></section>
+<section class="section split reveal"><h3>When the hedge fired</h3><div style="overflow-x:auto"><table>
+ <thead><tr><th>Month</th><th class="n">Warning score</th><th class="n">Put return</th><th class="n">Unhedged</th><th class="n">With overlay</th></tr></thead><tbody>
+ <tr class="hl"><td>Feb 2020</td><td class="n">4.436</td><td class="n">+568.8%</td><td class="n">+0.19%</td><td class="n">+2.95%</td></tr>
+ <tr class="hl"><td>Mar 2022</td><td class="n">0.823</td><td class="n">+333.9%</td><td class="n">-4.54%</td><td class="n">-2.89%</td></tr>
+ <tr><td>Apr 2023</td><td class="n">0.402</td><td class="n">-85.9%</td><td class="n">+6.87%</td><td class="n">+6.29%</td></tr>
+ <tr><td>May 2023</td><td class="n">0.500</td><td class="n">-99.8%</td><td class="n">+4.01%</td><td class="n">+3.42%</td></tr>
+ <tr><td>May 2025</td><td class="n">0.547</td><td class="n">-99.9%</td><td class="n">+4.81%</td><td class="n">+4.23%</td></tr></tbody></table>
+ <p class="note">Two activations paid off in genuine stress; three decayed.</p></div></section>
+<section class="section split reveal"><h3>Model comparison</h3><div style="overflow-x:auto"><table>
+ <thead><tr><th>Model</th><th>Regularisation</th><th class="n">Sharpe (net)</th><th class="n">Max DD</th><th class="n">IC</th></tr></thead><tbody>
+ <tr class="hl"><td>ElasticNet</td><td>L1 + L2</td><td class="n">0.488</td><td class="n">-20.10%</td><td class="n">0.0911</td></tr>
+ <tr><td>Ridge</td><td>L2 only</td><td class="n">0.357</td><td class="n">-25.29%</td><td class="n">0.0624</td></tr>
+ <tr><td>XGBoost</td><td>Tree depth / lr</td><td class="n">-0.322</td><td class="n">-43.58%</td><td class="n">0.0505</td></tr></tbody></table>
+ <p class="note">With few features and a short sample, the non-linear model fit noise rather than signal.</p></div></section>
+<section class="section dark reveal"><div class="section-number"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Honest limitations</div><div class="cards">
+ <div class="card"><h4>Not yet significant</h4><p>Results are economically meaningful but not statistically significant at the 5% level, given the short test period.</p></div>
+ <div class="card"><h4>Few hedge events</h4><p>Five overlay activations over 77 months cannot separate skill from luck. A longer record is needed.</p></div>
+ <div class="card"><h4>Small universe</h4><p>Six stocks, with NVDA's run shaping results. Next step: expand to a broader index universe.</p></div></div></section>
+<div class="next"><a href="research.html"><svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></svg>All research</a><a href="behavioural-alpha.html">Next piece <svg class="ic lg" width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></svg></a></div></main>
+<footer><span>&copy; 2026 Christi Chia</span><span>Cream / Olive Edition</span><a href="#">Back to top <svg class="ic" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4"/><path d="m6 10 6-6 6 6"/></svg></a></footer>
+<script>const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>o.observe(el));const D={sharpe:[["Unhedged",.488],["Under-hedged 0.25%",.504],["Fixed overlay 0.50%",.520],["Put budget 0.75%",.535],["Over-hedged 1.00%",.550],["Put budget 1.50%",.575],["Score-scaled",.539]],
+ret:[["Unhedged",8.55],["Under-hedged 0.25%",8.79],["Fixed overlay 0.50%",9.05],["Put budget 0.75%",9.31],["Over-hedged 1.00%",9.56],["Put budget 1.50%",10.06],["Score-scaled",9.44]],
+dd:[["Unhedged",-20.10],["Under-hedged 0.25%",-19.00],["Fixed overlay 0.50%",-17.89],["Put budget 0.75%",-17.89],["Over-hedged 1.00%",-17.89],["Put budget 1.50%",-17.89],["Score-scaled",-17.89]]};
+const B=document.getElementById('bars');function draw(m){const d=D[m],a=d.map(x=>Math.abs(x[1])),mx=Math.max(...a),best=m==='dd'?Math.min(...a):Math.max(...a);
+B.innerHTML=d.map(([l,v])=>`<div class="bar${Math.abs(v)===best?' best':''}"><span>${l}</span><div class="track"><div class="fill" style="width:0"></div></div><span class="n">${m==='sharpe'?v.toFixed(3):v.toFixed(2)+'%'}</span></div>`).join('');
+requestAnimationFrame(()=>B.querySelectorAll('.fill').forEach((f,i)=>f.style.width=(a[i]/mx*100)+'%'))}
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.toggle button').forEach(x=>x.classList.remove('on'));b.classList.add('on');draw(b.dataset.m)}));draw('sharpe');</script>
+</body></html>
